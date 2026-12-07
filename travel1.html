@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderWorld | Travel & Tourism</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4fbff;
+    color: #263746;
+}
+
+header {
+    background: #063b52;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffd166;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 580px;
+    background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600")
+    center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff9f1c;
+    color: #172b3a;
+    padding: 13px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #ffd166;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 35px;
+    color: #063b52;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    margin-bottom: 35px;
+    color: #657786;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,.12);
+    transition: .3s;
+    text-align: left;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    color: #087e8b;
+    margin-bottom: 10px;
+}
+
+.card p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.price {
+    color: #e76f51;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.filters {
+    margin-bottom: 30px;
+}
+
+.filters button {
+    margin: 5px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #d8eff5;
+    cursor: pointer;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #087e8b;
+    color: white;
+}
+
+.about {
+    background: #dff5f5;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.contact {
+    background: #eaf7ff;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.1);
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+#formMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+footer {
+    background: #063b52;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width: 800px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        padding-top: 20px;
+    }
+
+    nav.open {
+        display: flex;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 10px 0;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌍 WanderWorld</div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#destinations" onclick="closeMenu()">Destinations</a>
+        <a href="#packages" onclick="closeMenu()">Packages</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+    <div>
+        <h1>Explore the Beautiful World</h1>
+        <p>Discover amazing destinations and create unforgettable memories.</p>
+        <a href="#destinations" class="btn">Explore Now</a>
+    </div>
+</section>
+
+<!-- DESTINATIONS SECTION -->
+<section id="destinations">
+    <h2 class="section-title">Popular Destinations</h2>
+    <p class="section-description">
+        Discover beautiful places around the world.
+    </p>
+
+    <div class="filters">
+        <button class="active" onclick="filterPlaces('all', this)">All</button>
+        <button onclick="filterPlaces('india', this)">India</button>
+        <button onclick="filterPlaces('international', this)">International</button>
+    </div>
+
+    <div class="cards">
+
+        <div class="card destination" data-category="india">
+            <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=700">
+            <div class="card-content">
+                <h3>Taj Mahal, India</h3>
+                <p>Experience the beauty and history of this famous monument.</p>
+            </div>
+        </div>
+
+        <div class="card destination" data-category="india">
+            <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=700">
+            <div class="card-content">
+                <h3>Jaipur, India</h3>
+                <p>Explore royal palaces, forts and colorful markets.</p>
+            </div>
+        </div>
+
+        <div class="card destination" data-category="india">
+            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=700">
+            <div class="card-content">
+                <h3>Kerala, India</h3>
+                <p>Enjoy peaceful backwaters and beautiful green landscapes.</p>
+            </div>
+        </div>
+
+        <div class="card destination" data-category="international">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700">
+            <div class="card-content">
+                <h3>Switzerland</h3>
+                <p>Discover snowy mountains and breathtaking scenery.</p>
+            </div>
+        </div>
+
+        <div class="card destination" data-category="international">
+            <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700">
+            <div class="card-content">
+                <h3>Maldives</h3>
+                <p>Relax on beautiful beaches and enjoy clear blue waters.</p>
+            </div>
+        </div>
+
+        <div class="card destination" data-category="international">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=700">
+            <div class="card-content">
+                <h3>New York</h3>
+                <p>Experience the exciting atmosphere of a global city.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PACKAGES SECTION -->
+<section id="packages" class="about">
+    <h2 class="section-title">Our Tour Packages</h2>
+    <p class="section-description">
+        Choose a travel package for your next adventure.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=700">
+            <div class="card-content">
+                <h3>Heritage Tour</h3>
+                <p>3 Days / 2 Nights</p>
+                <p>Explore India's historical monuments and culture.</p>
+                <p class="price">₹5,999 / person</p>
+                <a href="#contact" class="btn">Book Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=700">
+            <div class="card-content">
+                <h3>Nature Adventure</h3>
+                <p>4 Days / 3 Nights</p>
+                <p>Enjoy mountains, forests and beautiful landscapes.</p>
+                <p class="price">₹8,499 / person</p>
+                <a href="#contact" class="btn">Book Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700">
+            <div class="card-content">
+                <h3>Beach Holiday</h3>
+                <p>5 Days / 4 Nights</p>
+                <p>Relax on peaceful beaches and enjoy ocean views.</p>
+                <p class="price">₹12,999 / person</p>
+                <a href="#contact" class="btn">Book Now</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+    <h2 class="section-title">About WanderWorld</h2>
+
+    <div class="about-content">
+        <p>
+            Welcome to WanderWorld, your travel companion for discovering
+            amazing places around the globe. Our mission is to make travelling
+            easy, enjoyable and memorable.
+        </p>
+        <p>
+            We provide travel inspiration, destination information and
+            affordable tour packages for families, friends and adventure lovers.
+            Explore new cultures, enjoy nature and create memories that last forever.
+        </p>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-description">
+        Have a question or want to plan your next trip? Contact us!
+    </p>
+
+    <form class="contact-form" onsubmit="submitForm(event)">
+        <input type="text" id="visitorName" placeholder="Your Name" required>
+
+        <input type="email" id="visitorEmail" placeholder="Your Email" required>
+
+        <select id="place" required>
+            <option value="">Choose Your Destination</option>
+            <option>Taj Mahal</option>
+            <option>Kerala</option>
+            <option>Switzerland</option>
+            <option>Maldives</option>
+            <option>Other</option>
+        </select>
+
+        <textarea id="visitorMessage" placeholder="Your Message" required></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+
+        <p id="formMessage"></p>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 WanderWorld Travel & Tourism | Explore Beyond Limits 🌍</p>
+    <p>Discover • Travel • Experience</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("open");
+}
+
+function closeMenu() {
+    document.getElementById("navbar").classList.remove("open");
+}
+
+function filterPlaces(category, button) {
+    const places = document.querySelectorAll(".destination");
+    const buttons = document.querySelectorAll(".filters button");
+
+    buttons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    places.forEach(place => {
+        if (category === "all" ||
+            place.dataset.category === category) {
+            place.style.display = "block";
+        } else {
+            place.style.display = "none";
+        }
+    });
+}
+
+function submitForm(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("visitorName").value.trim();
+
+    document.getElementById("formMessage").textContent =
+        "Thank you, " + name +
+        "! Your demo form has been submitted successfully.";
+
+    document.querySelector(".contact-form").reset();
+}
+</script>
+
+</body>
+</html>
